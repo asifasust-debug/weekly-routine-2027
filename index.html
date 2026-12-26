@@ -1,144 +1,295 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>সাপ্তাহিক ক্লাস রুটিন ২০২৭</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Routine 2027</title>
 <style>
-:root{--ink:#17324d;--blue:#145b83;--pale:#eaf5f7;--line:#b9cbd3;--accent:#087e70}
-*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#172b3a;font-family:"Noto Sans Bengali","SolaimanLipi","Arial",sans-serif}
-header{background:linear-gradient(120deg,#12496b,#087e70);color:white;padding:24px 16px;text-align:center}
-header h1{font-size:clamp(22px,4vw,32px);margin:0 0 7px}header p{margin:0;opacity:.9}
-main{max-width:1250px;margin:20px auto;padding:0 14px}
-.panel{background:white;border:1px solid #dce6ea;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 4px 16px #17324d0b}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-input,select,button{font:inherit;border:1px solid #bdcbd1;border-radius:9px;padding:10px;background:white;color:#17324d;width:100%}
-button{cursor:pointer;font-weight:700;background:var(--blue);color:white;border:0}
-button.secondary{background:#e7f0f3;color:#17415a;border:1px solid #c8d9df}
-button.green{background:var(--accent)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button{width:auto}
-.hint{font-size:13px;color:#5b6c76;line-height:1.6;margin:10px 0 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{width:auto;background:#e8f0f3;color:#23485d}.tabs button.active{background:#145b83;color:white}
-.heading{text-align:center;margin:8px 0 16px}.heading h2{margin:0 0 5px;font-size:22px}.heading p{margin:0;color:#526b78}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:760px;background:white}
-th,td{border:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
-th{background:#e6f1f4;color:#173f55;font-size:14px}
-td.day{font-weight:700;background:#f4f8f9;white-space:nowrap}
-td.subject{cursor:pointer;min-width:110px;font-weight:600}
-td.subject:hover{background:#fff5d9;outline:2px solid #e4b94f;outline-offset:-2px}
-td.break{background:#eef8f5;color:#087e70;font-weight:700;min-width:95px}
-.small{font-size:12px;font-weight:400;color:#526b78}
-.legend{font-size:13px;color:#516875;margin-top:10px}
-footer{text-align:center;color:#667983;font-size:12px;padding:20px}
-@media(max-width:600px){main{padding:0 8px}.panel{padding:11px}.actions button{flex:1}.heading h2{font-size:18px}}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#203047;font-family:Arial,sans-serif}
+header{background:#173b59;color:white;text-align:center;padding:25px}
+header h1{margin:0 0 8px}
+main{max-width:1200px;margin:20px auto;padding:12px}
+.card{background:white;border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:0 2px 9px #0001}
+h2{color:#173b59;margin-top:0}
+input,select{padding:10px;border:1px solid #ccd6df;border-radius:7px;width:100%;margin:5px 0}
+button{padding:10px 14px;border:0;border-radius:7px;background:#087e8b;color:white;cursor:pointer;margin:4px}
+button.gray{background:#60758a}
+button.red{background:#b43b48}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tabs button{background:#dce8ef;color:#173b59}
+.tabs button.active{background:#173b59;color:white}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{border:1px solid #ccd6df;padding:9px;text-align:center}
+th{background:#e5eef3}
+td:first-child{font-weight:bold;background:#f5f8fa}
+.slot{cursor:pointer;min-height:55px}
+.slot:hover{background:#e8f5f6}
+.slot b{display:block}
+.slot small{color:#65798a}
+.note{font-size:13px;color:#60758a}
+#message{padding:10px;background:#e8f5ef;border-radius:7px;margin-top:10px}
 @media print{
- @page{size:A4 landscape;margin:9mm}
- body{background:white}.no-print,header p,.hint,footer{display:none!important}
- header{background:white;color:#111;padding:0 0 8px}
- main{max-width:none;margin:0;padding:0}.panel{border:0;box-shadow:none;padding:0;margin:0 0 8px}
- .tabs{display:none}.heading{margin:0 0 8px}
- table{min-width:0;font-size:11px}th,td{padding:6px 4px}
- td.subject{min-width:0}
+ body{background:white}
+ .no-print{display:none!important}
+ main{margin:0;padding:0}
+ .card{box-shadow:none;padding:5px}
+ table{min-width:0;font-size:9px}
+ th,td{padding:5px}
 }
 </style>
 </head>
 <body>
-<header><h1>সাপ্তাহিক ক্লাস রুটিন জেনারেটর</h1><p>সরকারি প্রাথমিক বিদ্যালয় | ২০২৭ শিক্ষাবর্ষ</p></header>
+<header>
+<h1 id="schoolTitle">আলী আমজদ সরকারি প্রাথমিক বিদ্যালয়</h1>
+<p>সাপ্তাহিক শ্রেণি রুটিন — ২০২৭</p>
+</header>
 <main>
-<section class="panel no-print">
- <div class="controls">
-  <div><label for="school">বিদ্যালয়ের নাম</label><input id="school" value="আপনার বিদ্যালয়ের নাম লিখুন"></div>
-  <div><label for="year">শিক্ষাবর্ষ</label><input id="year" value="২০২৭"></div>
-  <div><label for="grade">শ্রেণি নির্বাচন</label><select id="grade"><option value="1">১ম শ্রেণি</option><option value="2">২য় শ্রেণি</option><option value="3">৩য় শ্রেণি</option><option value="4">৪র্থ শ্রেণি</option><option value="5">৫ম শ্রেণি</option></select></div>
- </div>
- <div class="actions">
-  <button class="green" onclick="window.print()">🖨️ প্রিন্ট / PDF সংরক্ষণ</button>
-  <button class="secondary" onclick="addSubject()">＋ নতুন বিষয় যোগ</button>
-  <button class="secondary" onclick="resetRoutine()">মূল রুটিনে ফিরুন</button>
- </div>
- <p class="hint">রুটিনের যেকোনো বিষয়ের ঘরে ক্লিক করে বিষয় পরিবর্তন করতে পারবেন। পরিবর্তন এই ব্রাউজারেই স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে। প্রিন্টের আগে বিদ্যালয়ের নাম ও শিক্ষাবর্ষ লিখুন।</p>
+
+<section class="card no-print">
+<h2>বিদ্যালয়ের তথ্য</h2>
+<div class="grid">
+<div><label>বিদ্যালয়ের নাম</label><input id="school" value="আলী আমজদ সরকারি প্রাথমিক বিদ্যালয়"></div>
+<div><label>শিক্ষাবর্ষ</label><input id="year" value="২০২৭"></div>
+<div><label>প্রতিদিন পিরিয়ড</label><input id="periods" type="number" value="6" min="1" max="10"></div>
+</div>
+<button onclick="settings()">সংরক্ষণ</button>
+<button onclick="print()">PDF / Print</button>
 </section>
-<section class="panel">
- <div class="tabs no-print">
-  <button data-grade="1" onclick="chooseGrade(1)">১ম শ্রেণি</button><button data-grade="2" onclick="chooseGrade(2)">২য় শ্রেণি</button>
-  <button data-grade="3" onclick="chooseGrade(3)">৩য় শ্রেণি</button><button data-grade="4" onclick="chooseGrade(4)">৪র্থ শ্রেণি</button><button data-grade="5" onclick="chooseGrade(5)">৫ম শ্রেণি</button>
- </div>
- <div class="heading"><h2 id="schoolTitle">আপনার বিদ্যালয়ের নাম লিখুন</h2><p id="subTitle">২০২৭ শিক্ষাবর্ষ · সাপ্তাহিক ক্লাস রুটিন · ১ম শ্রেণি</p></div>
- <div class="table-wrap"><table id="routine"></table></div>
- <div class="legend">বিষয় পরিবর্তন: ঘরে ক্লিক করুন। বিরতি ও সময়সূচি নির্ধারিত রুটিন অনুযায়ী রাখা হয়েছে।</div>
+
+<section class="card no-print">
+<h2>বিষয় ও শিক্ষক যোগ করুন</h2>
+<div class="grid">
+<div>
+<label>বিষয়ের নাম</label>
+<input id="subjectInput" placeholder="বিষয়ের নাম লিখুন">
+<button onclick="addSubject()">বিষয় যোগ</button>
+<div id="subjects"></div>
+</div>
+<div>
+<label>শিক্ষকের নাম</label>
+<input id="teacherInput" placeholder="শিক্ষকের নাম লিখুন">
+<button onclick="addTeacher()">শিক্ষক যোগ</button>
+<div id="teachers"></div>
+</div>
+</div>
 </section>
-<section class="panel no-print">
- <b>ব্যবহারবিধি</b>
- <ol class="hint">
-  <li>বিদ্যালয়ের নাম ও শিক্ষাবর্ষ লিখুন।</li><li>উপরের ট্যাব বা তালিকা থেকে শ্রেণি নির্বাচন করুন।</li>
-  <li>কোনো বিষয়ের নাম বদলাতে সংশ্লিষ্ট ঘরে ক্লিক করুন।</li><li>নতুন বিষয় যোগ করতে “নতুন বিষয় যোগ” বাটন ব্যবহার করুন।</li>
-  <li>“প্রিন্ট / PDF সংরক্ষণ” বাটনে ক্লিক করে A4 Landscape আকারে সংরক্ষণ করুন।</li>
- </ol>
+
+<section class="card no-print">
+<h2>শ্রেণির পিরিয়ড সংখ্যা</h2>
+<div id="classSettings" class="grid"></div>
+<button onclick="saveClassSettings()">সংরক্ষণ</button>
 </section>
-</main><footer>সাপ্তাহিক ক্লাস রুটিন · ২০২৭</footer>
+
+<section class="card">
+<div class="no-print">
+<h2>সাপ্তাহিক রুটিন</h2>
+<div class="tabs" id="tabs"></div>
+<p class="note">রুটিনের যেকোনো ঘরে ক্লিক করে বিষয় ও শিক্ষক নির্ধারণ বা পরিবর্তন করো।</p>
+</div>
+<div id="routine"></div>
+<div class="no-print">
+<button onclick="generate()">স্বয়ংক্রিয় রুটিন তৈরি</button>
+<button class="gray" onclick="clearAll()">সব মুছুন</button>
+<button onclick="print()">PDF / Print</button>
+<div id="message">প্রথমে বিষয় ও শিক্ষক যোগ করো।</div>
+</div>
+</section>
+</main>
+
 <script>
-const days=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার"];
-const times12=["১ম পিরিয়ড<br><span class='small'>(৯:২৫–১০:২৫) · ৬০ মিনিট</span>","২য় পিরিয়ড<br><span class='small'>(১০:২৫–১১:১৫) · ৫০ মিনিট</span>","৩য় পিরিয়ড<br><span class='small'>(১১:২৫–১২:১৫) · ৫০ মিনিট</span>","৪র্থ পিরিয়ড<br><span class='small'>(১২:১৫–১:০০) · ৪৫ মিনিট</span>"];
-const times35=["১ম পিরিয়ড<br><span class='small'>(৯:২৫–১০:২৫) · ৬০ মিনিট</span>","২য় পিরিয়ড<br><span class='small'>(১০:২৫–১১:১৫) · ৫০ মিনিট</span>","৩য় পিরিয়ড<br><span class='small'>(১১:২৫–১২:১৫) · ৫০ মিনিট</span>","৪র্থ পিরিয়ড<br><span class='small'>(১২:১৫–১:০০) · ৪৫ মিনিট</span>","৫ম পিরিয়ড<br><span class='small'>(১:২০–২:০৫) · ৪৫ মিনিট</span>","৬ষ্ঠ পিরিয়ড<br><span class='small'>(২:০৫–২:৫০) · ৪৫ মিনিট</span>","৭ম পিরিয়ড<br><span class='small'>(২:৫০–৩:৩০) · ৪০ মিনিট</span>"];
-const defaults={
-1:[
-["বাংলা","ইংরেজি","গণিত","ধর্ম শিক্ষা"],["বাংলা","ইংরেজি","গণিত","সমন্বিত (সা.বি. ও প্রা.বি.)"],["বাংলা","ইংরেজি","গণিত","ধর্ম শিক্ষা"],["বাংলা","ইংরেজি","গণিত","শারীরিক ও মানসিক স্বাস্থ্য শিক্ষা/শিক্ষকতা"],["বাংলা","ইংরেজি","গণিত","খেলাধুলা/সহশিক্ষা কার্যক্রম/কারুশিল্প/অনুশীলন"]],
-2:[
-["গণিত","বাংলা","ইংরেজি","ধর্ম শিক্ষা"],["গণিত","বাংলা","ইংরেজি","সমন্বিত (সা.বি. ও প্রা.বি.)"],["গণিত","বাংলা","ইংরেজি","ধর্ম শিক্ষা"],["গণিত","বাংলা","ইংরেজি","শিক্ষকতা/শারীরিক ও মানসিক স্বাস্থ্য শিক্ষা"],["গণিত","বাংলা","ইংরেজি","খেলাধুলা/সহশিক্ষা কার্যক্রম/কারুশিল্প/অনুশীলন"]],
-3:[
-["বাংলা","ইংরেজি","গণিত","বিজ্ঞান","বাগবি","ধর্ম শিক্ষা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["বাংলা","ইংরেজি","গণিত","বিজ্ঞান","বাগবি","ধর্ম শিক্ষা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["বাংলা","ইংরেজি","গণিত","বিজ্ঞান","বাগবি","ধর্ম শিক্ষা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["বাংলা","ইংরেজি","গণিত","বিজ্ঞান","বাগবি","ধর্ম শিক্ষা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["বাংলা","ইংরেজি","গণিত","বিজ্ঞান","বাগবি","ধর্ম শিক্ষা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"]],
-4:[
-["গণিত","বাংলা","ইংরেজি","বাগবি","বিজ্ঞান","বাংলাদেশের সংস্কৃতি","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["গণিত","বাংলা","ইংরেজি","বাগবি","বিজ্ঞান","বাংলাদেশের সংস্কৃতি","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["গণিত","বাংলা","ইংরেজি","বাগবি","বিজ্ঞান","বাংলাদেশের সংস্কৃতি","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["গণিত","বাংলা","ইংরেজি","বাগবি","বিজ্ঞান","বাংলাদেশের সংস্কৃতি","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["গণিত","বাংলা","ইংরেজি","বাগবি","বিজ্ঞান","বাংলাদেশের সংস্কৃতি","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"]],
-5:[
-["ইংরেজি","গণিত","বাংলা","ধর্ম শিক্ষা","বাগবি","শিল্পকলা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["ইংরেজি","গণিত","বাংলা","ধর্ম শিক্ষা","বাগবি","শিল্পকলা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["ইংরেজি","গণিত","বাংলা","ধর্ম শিক্ষা","বাগবি","শিল্পকলা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["ইংরেজি","গণিত","বাংলা","ধর্ম শিক্ষা","বাগবি","শিল্পকলা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"],
-["ইংরেজি","গণিত","বাংলা","ধর্ম শিক্ষা","বাগবি","শিল্পকলা","খেলাধুলা/সহশিক্ষাক্রমিক কাজ/নির্মাণমূলক কাজ"]]
-};
-let data=JSON.parse(localStorage.getItem("weeklyRoutine2027")||"null")||JSON.parse(JSON.stringify(defaults));
-let grade=1;
-function save(){localStorage.setItem("weeklyRoutine2027",JSON.stringify(data))}
-function chooseGrade(g){grade=g;document.getElementById("grade").value=g;render()}
-function render(){
- const school=document.getElementById("school").value||"বিদ্যালয়ের নাম";
- const year=document.getElementById("year").value||"২০২৭";
- document.getElementById("schoolTitle").textContent=school;
- document.getElementById("subTitle").textContent=year+" শিক্ষাবর্ষ · সাপ্তাহিক ক্লাস রুটিন · "+grade+"ম শ্রেণি";
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",+b.dataset.grade===grade));
- const n=grade<=2?4:7, times=grade<=2?times12:times35;
- let h="<thead><tr><th>বার</th><th>৯:০০–৯:২৫<br><span class='small'>২৫ মিনিট</span></th>";
- times.forEach(t=>h+="<th>"+t+"</th>");
- h+="</tr></thead><tbody>";
- days.forEach((day,d)=>{
- h+="<tr><td class='day'>"+day+"</td><td class='break'>সকালের সমাবেশ<br><span class='small'>২৫ মিনিট</span></td>";
- for(let p=0;p<n;p++){
- if(p===2){} 
- if(grade<=2 && p===2){} 
- let v=data[grade][d][p]||"—";
- h+="<td class='subject' title='বিষয় পরিবর্তন করতে ক্লিক করুন' onclick='editCell("+d+","+p+")'>"+v+"</td>";
- if(grade>=3 && p===1)h+="<td class='break'>বিরতি<br><span class='small'>১১:১৫–১১:২৫ · ১০ মিনিট</span></td>";
- if(grade>=3 && p===3)h+="<td class='break'>মধ্যাহ্ন বিরতি<br><span class='small'>১:০০–১:২০ · ২০ মিনিট</span></td>";
+const classes=['প্রাক-প্রাথমিক','১ম শ্রেণি','২য় শ্রেণি','৩য় শ্রেণি','৪র্থ শ্রেণি','৫ম শ্রেণি'];
+const days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার'];
+
+let subjects=[];
+let teachers=[];
+let periods=6;
+let classPeriods={};
+let routine={};
+let day=0;
+let editing=null;
+
+classes.forEach(c=>{
+ classPeriods[c]=6;
+ for(let d=0;d<5;d++){
+  for(let p=1;p<=10;p++){
+   routine[`${c}|${d}|${p}`]={s:'',t:''};
+  }
  }
- h+="</tr>";
- });
- h+="</tbody>";document.getElementById("routine").innerHTML=h;
+});
+
+function settings(){
+ document.getElementById('schoolTitle').innerText=
+ document.getElementById('school').value;
+ periods=Math.max(1,Math.min(10,+document.getElementById('periods').value||6));
+ renderSettings();
+ renderRoutine();
+ save();
 }
-function editCell(d,p){let old=data[grade][d][p];let v=prompt("বিষয়ের নাম লিখুন:",old);if(v!==null&&v.trim()){data[grade][d][p]=v.trim();save();render()}}
-function addSubject(){let s=prompt("নতুন বিষয়টির নাম লিখুন:");if(!s||!s.trim())return;let d=prompt("কোন দিনের জন্য? ১=রবিবার, ২=সোমবার, ৩=মঙ্গলবার, ৪=বুধবার, ৫=বৃহস্পতিবার","1");let p=prompt("কোন পিরিয়ড? ১ থেকে "+(grade<=2?4:7),"1");d=Number(d)-1;p=Number(p)-1;if(d<0||d>4||p<0||p>=(grade<=2?4:7)||!Number.isInteger(d)||!Number.isInteger(p)){alert("দিন বা পিরিয়ড সঠিক হয়নি।");return}data[grade][d][p]=s.trim();save();render()}
-function resetRoutine(){if(confirm("সব শ্রেণির পরিবর্তন মুছে মূল রুটিন ফিরিয়ে আনবেন?")){data=JSON.parse(JSON.stringify(defaults));save();render()}}
-document.getElementById("grade").addEventListener("change",e=>chooseGrade(+e.target.value));
-document.getElementById("school").addEventListener("input",render);
-document.getElementById("year").addEventListener("input",render);
-render();
+
+function addSubject(){
+ let v=document.getElementById('subjectInput').value.trim();
+ if(!v)return;
+ if(subjects.includes(v))return alert('বিষয়টি আগে থেকেই আছে');
+ subjects.push(v);
+ document.getElementById('subjectInput').value='';
+ renderLists();save();
+}
+
+function addTeacher(){
+ let v=document.getElementById('teacherInput').value.trim();
+ if(!v)return;
+ if(teachers.includes(v))return alert('শিক্ষক আগে থেকেই আছেন');
+ teachers.push(v);
+ document.getElementById('teacherInput').value='';
+ renderLists();save();
+}
+
+function renderLists(){
+ document.getElementById('subjects').innerHTML=subjects.map((s,i)=>
+ `<p>${s} <button class="red" onclick="removeItem('s',${i})">মুছুন</button></p>`).join('');
+ document.getElementById('teachers').innerHTML=teachers.map((t,i)=>
+ `<p>${t} <button class="red" onclick="removeItem('t',${i})">মুছুন</button></p>`).join('');
+}
+
+function removeItem(type,i){
+ if(!confirm('মুছে ফেলবেন?'))return;
+ let old=type==='s'?subjects.splice(i,1)[0]:teachers.splice(i,1)[0];
+ Object.values(routine).forEach(x=>{
+  if(type==='s'&&x.s===old)x.s='';
+  if(type==='t'&&x.t===old)x.t='';
+ });
+ renderLists();renderRoutine();save();
+}
+
+function renderSettings(){
+ document.getElementById('classSettings').innerHTML=classes.map((c,i)=>
+ `<div><label>${c}</label><input id="cp${i}" type="number" min="1" max="10" value="${classPeriods[c]}"></div>`).join('');
+}
+
+function saveClassSettings(){
+ classes.forEach((c,i)=>{
+  classPeriods[c]=Math.max(1,Math.min(10,+document.getElementById('cp'+i).value||6));
+ });
+ renderRoutine();save();message('শ্রেণির পিরিয়ড সংরক্ষিত হয়েছে');
+}
+
+function renderTabs(){
+ document.getElementById('tabs').innerHTML=days.map((d,i)=>
+ `<button class="${i===day?'active':''}" onclick="day=${i};renderTabs();renderRoutine()">${d}</button>`).join('');
+}
+
+function renderRoutine(){
+ let html='<div class="tablewrap"><table><tr><th>শ্রেণি</th>';
+ for(let p=1;p<=periods;p++)html+=`<th>${p}ম পিরিয়ড</th>`;
+ html+='</tr>';
+ classes.forEach(c=>{
+  html+=`<tr><td>${c}</td>`;
+  for(let p=1;p<=periods;p++){
+   if(p>classPeriods[c]){html+='<td>—</td>';continue}
+   let x=routine[`${c}|${day}|${p}`];
+   html+=`<td class="slot" onclick="edit('${c}',${day},${p})">
+   <b>${x.s||'+'}</b><small>${x.t||'বিষয়/শিক্ষক'}</small></td>`;
+  }
+  html+='</tr>';
+ });
+ html+='</table></div>';
+ document.getElementById('routine').innerHTML=html;
+ renderTabs();
+}
+
+function edit(c,d,p){
+ editing={c,d,p};
+ let x=routine[`${c}|${d}|${p}`];
+ let s=prompt('বিষয়ের নাম লিখুন:\n'+subjects.join(', '),x.s);
+ if(s===null)return;
+ let t=prompt('শিক্ষকের নাম লিখুন:\n'+teachers.join(', '),x.t);
+ if(t===null)return;
+ s=s.trim();t=t.trim();
+ if(s&&!subjects.includes(s)){
+  if(confirm('নতুন বিষয় তালিকায় যোগ করবেন?'))subjects.push(s);
+ }
+ if(t&&!teachers.includes(t)){
+  if(confirm('নতুন শিক্ষক তালিকায় যোগ করবেন?'))teachers.push(t);
+ }
+ if(t){
+  let conflict=Object.entries(routine).some(([k,v])=>{
+   let [cc,dd,pp]=k.split('|');
+   return cc!==c&&+dd===d&&+pp===p&&v.t===t;
+  });
+  if(conflict)return alert('শিক্ষক সংঘাত! একই সময়ে এই শিক্ষক অন্য শ্রেণিতে আছেন।');
+ }
+ routine[`${c}|${d}|${p}`]={s,t};
+ renderLists();renderRoutine();save();
+}
+
+function generate(){
+ if(!subjects.length||!teachers.length)return alert('আগে বিষয় ও শিক্ষক যোগ করুন');
+ if(!confirm('বর্তমান রুটিন পরিবর্তন হবে। চালিয়ে যাবেন?'))return;
+ Object.keys(routine).forEach(k=>routine[k]={s:'',t:''});
+ let loads={};
+ for(let d=0;d<5;d++){
+  let slots=[];
+  classes.forEach(c=>{
+   for(let p=1;p<=classPeriods[c];p++)slots.push({c,d,p});
+  });
+  slots.sort(()=>Math.random()-.5);
+  slots.forEach(a=>{
+   let available=teachers.filter(t=>!Object.entries(routine).some(([k,v])=>{
+    let [c,d,p]=k.split('|');
+    return +d===a.d&&+p===a.p&&v.t===t;
+   }));
+   if(!available.length)return;
+   available.sort((a,b)=>(loads[a]||0)-(loads[b]||0));
+   let t=available[0];
+   let s=subjects[Math.floor(Math.random()*subjects.length)];
+   routine[`${a.c}|${a.d}|${a.p}`]={s,t};
+   loads[t]=(loads[t]||0)+1;
+  });
+ }
+ renderRoutine();save();
+ message('খসড়া রুটিন তৈরি হয়েছে। প্রয়োজনমতো সম্পাদনা করো।');
+}
+
+function clearAll(){
+ if(!confirm('সব রুটিন মুছে ফেলবেন?'))return;
+ Object.keys(routine).forEach(k=>routine[k]={s:'',t:''});
+ renderRoutine();save();
+}
+
+function message(t){
+ document.getElementById('message').innerText=t;
+}
+
+function save(){
+ localStorage.setItem('schoolRoutine2027',JSON.stringify({
+ subjects,teachers,periods,classPeriods,routine,
+ school:document.getElementById('school').value
+ }));
+}
+
+function load(){
+ try{
+  let x=JSON.parse(localStorage.getItem('schoolRoutine2027'));
+  if(!x)return;
+  subjects=x.subjects||[];
+  teachers=x.teachers||[];
+  periods=x.periods||6;
+  classPeriods=x.classPeriods||classPeriods;
+  routine={...routine,...(x.routine||{})};
+  document.getElementById('periods').value=periods;
+  document.getElementById('school').value=x.school||'আলী আমজদ সরকারি প্রাথমিক বিদ্যালয়';
+  document.getElementById('schoolTitle').innerText=document.getElementById('school').value;
+ }catch(e){}
+}
+
+load();
+renderLists();
+renderSettings();
+renderRoutine();
 </script>
-</body></html>
+</body>
+</html>
